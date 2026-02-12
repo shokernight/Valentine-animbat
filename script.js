@@ -93,12 +93,12 @@ class Bat {
     constructor() {
         this.x = Math.random() * canvas.width;
         this.y = canvas.height + 50;
-        this.size = Math.random() * 15 + 10;
+        this.size = Math.random() * 20 + 15; // Slightly larger bats
         this.speedX = (Math.random() - 0.5) * 4;
         this.speedY = -(Math.random() * 5 + 4);
         this.wingPhase = 0;
         this.wingSpeed = Math.random() * 0.2 + 0.1;
-        this.color = Math.random() > 0.5 ? '#1d3557' : '#000000'; // Dark blues and blacks
+        this.color = Math.random() > 0.5 ? '#9d4edd' : '#5a189a'; // Vibrant purple bats for visibility
     }
 
     draw() {
@@ -124,7 +124,7 @@ class Bat {
 
 function animate() {
     requestAnimationFrame(animate);
-    ctx.fillStyle = 'rgba(15, 15, 15, 0.2)'; // Matches primary-dark background
+    ctx.fillStyle = 'rgba(15, 15, 15, 0.4)'; // Shorter trails (increased alpha)
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     
     particles.forEach((particle, index) => {
